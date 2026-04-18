@@ -1,0 +1,34 @@
+@UserManagementApi_HostAddress = https://localhost:7227
+@ApiKey = dev-api-key-change-in-production
+
+### List users
+GET {{UserManagementApi_HostAddress}}/api/users
+X-Api-Key: {{ApiKey}}
+
+### Create user
+POST {{UserManagementApi_HostAddress}}/api/users
+Content-Type: application/json
+X-Api-Key: {{ApiKey}}
+
+{
+  "name": "Ada Lovelace",
+  "email": "ada@example.com"
+}
+
+### Get user (replace guid after create)
+GET {{UserManagementApi_HostAddress}}/api/users/00000000-0000-0000-0000-000000000000
+X-Api-Key: {{ApiKey}}
+
+### Update user
+PUT {{UserManagementApi_HostAddress}}/api/users/00000000-0000-0000-0000-000000000000
+Content-Type: application/json
+X-Api-Key: {{ApiKey}}
+
+{
+  "name": "Augusta Ada King",
+  "email": "ada.king@example.com"
+}
+
+### Delete user
+DELETE {{UserManagementApi_HostAddress}}/api/users/00000000-0000-0000-0000-000000000000
+X-Api-Key: {{ApiKey}}
